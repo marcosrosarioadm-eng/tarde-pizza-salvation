@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscrição — Evento</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1D9E75;
+    --verde-claro: #E1F5EE;
+    --verde-escuro: #085041;
+    --cinza: #888780;
+    --cinza-claro: #F1EFE8;
+    --cinza-borda: #D3D1C7;
+    --texto: #2C2C2A;
+    --texto-sec: #5F5E5A;
+    --branco: #ffffff;
+    --danger: #E24B4A;
+    --danger-bg: #FCEBEB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F7F5F0;
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: var(--verde-escuro);
+    padding: 3rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 52, 44, 0.62);
+    z-index: 0;
+  }
+
+  .hero::after { content: none; }
+  .hero > * { position: relative; z-index: 1; }
+
+  .hero-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-titulo em {
+    font-style: italic;
+    color: #5DCAA5;
+  }
+
+  .hero-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    padding: 0.55rem 1.4rem;
+    margin: 0.8rem 0 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-info span {
+    font-size: 0.88rem;
+    color: #9FE1CB;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .hero-info span strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .hero-sep { color: rgba(255,255,255,0.25); font-size: 0.7rem; }
+
+  .hero p {
+    color: #9FE1CB;
+    font-size: 0.92rem;
+    font-weight: 300;
+    margin-top: 0.2rem;
+  }
+
+  .hero-valores {
+    display: inline-block;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 14px;
+    padding: 1rem 1.6rem;
+    margin: 0.9rem 0 0.6rem;
+    text-align: left;
+  }
+
+  .hero-valores-titulo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #5DCAA5;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-valores-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .hero-valores-row:last-child { border-bottom: none; }
+
+  .hero-valores-label {
+    font-size: 0.84rem;
+    color: #c8ede3;
+    flex: 1;
+  }
+
+  .hero-valores-preco {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .hero-valores-preco.gratis {
+    color: #5DCAA5;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: -2.5rem auto 3rem;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card {
+    background: var(--branco);
+    border-radius: 16px;
+    border: 1px solid var(--cinza-borda);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-header {
+    padding: 1.5rem 2rem 1.2rem;
+    border-bottom: 1px solid var(--cinza-claro);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-header-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--verde-claro);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--verde-escuro);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-header h2 { font-size: 1.05rem; font-weight: 600; color: var(--texto); }
+  .card-header p { font-size: 0.82rem; color: var(--texto-sec); margin-top: 2px; }
+
+  .card-body { padding: 1.8rem 2rem; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+    .card-body { padding: 1.2rem; }
+    .card-header { padding: 1.2rem 1.2rem 1rem; }
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.8rem; font-weight: 600; color: var(--texto-sec);
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  input[type="text"], input[type="date"], input[type="password"] {
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: var(--branco);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.12);
+  }
+
+  input.error { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(226,75,74,0.1); }
+
+  .field-error { font-size: 0.75rem; color: var(--danger); display: none; }
+  .field-error.visible { display: block; }
+
+  .upload-zone {
+    border: 2px dashed var(--cinza-borda);
+    border-radius: 12px;
+    padding: 1.8rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+
+  .upload-zone:hover, .upload-zone.dragover { border-color: var(--verde); background: var(--verde-claro); }
+  .upload-zone.has-file { border-color: var(--verde); background: var(--verde-claro); }
+
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+
+  .upload-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .upload-zone p { font-size: 0.88rem; color: var(--texto-sec); margin-top: 0.3rem; }
+  .upload-zone strong { color: var(--verde-escuro); font-weight: 600; }
+  .upload-zone .file-name { margin-top: 0.6rem; font-size: 0.82rem; color: var(--verde-escuro); font-weight: 500; display: none; }
+  .upload-zone.has-file .file-name { display: block; }
+  .upload-zone.has-file .upload-hint { display: none; }
+
+  .btn-submit {
+    width: 100%; padding: 0.85rem;
+    background: var(--verde-escuro); color: white;
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { background: #0F6E56; }
+  .btn-submit:active { transform: scale(0.99); }
+  .btn-submit:disabled { background: var(--cinza); cursor: not-allowed; }
+
+  .alert {
+    border-radius: 10px; padding: 0.9rem 1.2rem;
+    font-size: 0.9rem; font-weight: 500;
+    display: none; margin-bottom: 1rem;
+    align-items: center; gap: 10px;
+  }
+
+  .alert.success { background: var(--verde-claro); color: var(--verde-escuro); border: 1px solid #9FE1CB; display: flex; }
+  .alert.error-alert { background: var(--danger-bg); color: var(--danger); border: 1px solid #F7C1C1; display: flex; }
+
+  /* Admin */
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+
+  .stat-card {
+    background: var(--branco); border: 1px solid var(--cinza-borda);
+    border-radius: 12px; padding: 1rem 1.2rem; text-align: center;
+  }
+
+  .stat-card .num { font-size: 1.8rem; font-weight: 600; color: var(--verde-escuro); font-family: 'DM Serif Display', serif; }
+  .stat-card .lbl { font-size: 0.75rem; color: var(--texto-sec); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+  .search-bar { display: flex; gap: 0.8rem; margin-bottom: 1.2rem; align-items: center; }
+  .search-bar input { flex: 1; border: 1.5px solid var(--cinza-borda); border-radius: 10px; padding: 0.6rem 1rem; font-family: 'DM Sans',sans-serif; font-size: 0.9rem; color: var(--texto); outline: none; }
+  .search-bar input:focus { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
+
+  .btn-export {
+    padding: 0.6rem 1.2rem; border: 1.5px solid var(--cinza-borda);
+    border-radius: 10px; background: var(--branco);
+    font-family: 'DM Sans',sans-serif; font-size: 0.85rem; font-weight: 500;
+    color: var(--texto-sec); cursor: pointer; white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-export:hover { border-color: var(--verde); color: var(--verde-escuro); }
+
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--cinza-borda); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+  thead th {
+    background: var(--cinza-claro); padding: 0.75rem 1rem;
+    text-align: left; font-weight: 600; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.5px; color: var(--texto-sec);
+    border-bottom: 1px solid var(--cinza-borda); white-space: nowrap;
+  }
+
+  tbody tr { border-bottom: 1px solid var(--cinza-claro); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #FAFAF8; }
+
+  td { padding: 0.8rem 1rem; color: var(--texto); vertical-align: middle; }
+
+  .badge-num { background: var(--verde-claro); color: var(--verde-escuro); font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+
+  .no-records { text-align: center; padding: 3rem 1rem; color: var(--cinza); font-size: 0.9rem; }
+  .no-records span { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+  .btn-delete { background: none; border: none; color: var(--cinza); cursor: pointer; font-size: 1rem; padding: 4px 6px; border-radius: 6px; transition: color 0.15s, background 0.15s; }
+  .btn-delete:hover { color: var(--danger); background: var(--danger-bg); }
+
+  /* Modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--branco); border-radius: 16px; max-width: 600px; width: 100%; max-height: 90vh; overflow: auto; }
+  .modal-header { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--cinza-claro); display: flex; align-items: center; justify-content: space-between; }
+  .modal-header h3 { font-size: 1rem; font-weight: 600; }
+  .modal-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--texto-sec); padding: 4px; border-radius: 6px; }
+  .modal-close:hover { background: var(--cinza-claro); }
+  .modal-body { padding: 1.5rem; text-align: center; }
+  .modal-body img { max-width: 100%; border-radius: 8px; border: 1px solid var(--cinza-borda); }
+
+
+
+  footer { text-align: center; padding: 1.5rem; font-size: 0.78rem; color: var(--cinza); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1 class="hero-titulo">Tarde da Pizza<br><em>Nação Salvation</em></h1>
+  <div class="hero-info">
+    <span>📅 <strong>21 de junho de 2026</strong></span>
+    <span class="hero-sep">◆</span>
+    <span>🕒 <strong>15:00 hrs</strong></span>
+  </div>
+  <div class="hero-valores">
+    <div class="hero-valores-titulo">💰 Valores</div>
+    <div class="hero-valores-row">
+      <span class="hero-valores-label">Adulto</span>
+      <span class="hero-valores-preco">R$ 50,00</span>
+    </div>
+    <div class="hero-valores-row">
+      <span class="hero-valores-label">Criança até 5 anos</span>
+      <span class="hero-valores-preco gratis">Gratuito</span>
+    </div>
+    <div class="hero-valores-row">
+      <span class="hero-valores-label">Criança de 6 a 10 anos</span>
+      <span class="hero-valores-preco">R$ 25,00</span>
+    </div>
+    <div class="hero-valores-row">
+      <span class="hero-valores-label">Acima de 10 anos</span>
+      <span class="hero-valores-preco">R$ 50,00</span>
+    </div>
+  </div>
+  <p>Preencha os dados abaixo e anexe seu comprovante de pagamento</p>
+</div>
+
+<div class="container">
+
+
+
+  <div class="alert success" id="alertSuccess" style="display:none;">
+    ✅ Inscrição realizada com sucesso! Seus dados foram salvos na planilha.
+  </div>
+  <div class="alert error-alert" id="alertError" style="display:none;">
+    ⚠️ <span id="alertErrorMsg">Erro ao salvar inscrição.</span>
+  </div>
+
+  <!-- FORMULÁRIO -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📝</div>
+      <div>
+        <h2>Dados do participante</h2>
+        <p>Todos os campos são obrigatórios</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Ex: Maria da Silva">
+          <span class="field-error" id="err-nome">Por favor, informe o nome completo.</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cpf">CPF</label>
+          <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14">
+          <span class="field-error" id="err-cpf">CPF inválido ou já cadastrado.</span>
+        </div>
+        <div class="form-group">
+          <label for="nascimento">Data de nascimento</label>
+          <input type="date" id="nascimento">
+          <span class="field-error" id="err-nasc">Informe a data de nascimento.</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="celular">Número de celular</label>
+          <input type="text" id="celular" placeholder="(00) 00000-0000" maxlength="15">
+          <span class="field-error" id="err-cel">Informe o número de celular.</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Comprovante de pagamento</label>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="comprovante" accept=".pdf,.jpg,.jpeg">
+            <span class="upload-icon">📎</span>
+            <div class="upload-hint">
+              <strong>Clique ou arraste o arquivo aqui</strong>
+              <p>Formatos aceitos: PDF, JPG, JPEG</p>
+            </div>
+            <div class="file-name" id="fileName">📄 arquivo selecionado</div>
+          </div>
+          <span class="field-error" id="err-comp">Anexe o comprovante de pagamento.</span>
+        </div>
+      </div>
+      <button class="btn-submit" id="btnSubmit" onclick="inscrever()">Confirmar inscrição →</button>
+    </div>
+  </div>
+
+  <!-- ACESSO ADMIN -->
+  <div class="card" id="adminLoginCard">
+    <div class="card-header">
+      <div class="card-header-icon">🔒</div>
+      <div>
+        <h2>Área do administrador</h2>
+        <p>Acesso restrito — insira a senha para ver a lista</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-group" style="max-width:360px;">
+        <label for="adminSenha">Senha de administrador</label>
+        <div style="display:flex;gap:0.6rem;">
+          <input type="password" id="adminSenha" placeholder="••••••••" onkeydown="if(event.key==='Enter')entrarAdmin()">
+          <button class="btn-submit" style="width:auto;padding:0 1.4rem;margin-top:0;" onclick="entrarAdmin()">Entrar</button>
+        </div>
+        <span class="field-error" id="err-senha" style="margin-top:4px;">Senha incorreta.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL ADMIN -->
+  <div class="card" id="adminPainel" style="display:none;">
+    <div class="card-header" style="justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="card-header-icon">👥</div>
+        <div>
+          <h2>Lista de inscritos</h2>
+          <p id="ultimaAtualizacao">Carregando…</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.6rem;">
+        <button class="btn-export" onclick="carregarInscritos()">🔄 Atualizar</button>
+        <button class="btn-export" onclick="sairAdmin()" style="color:var(--danger);border-color:#F7C1C1;">🔓 Sair</button>
+      </div>
+    </div>
+    <div class="card-body" style="padding-bottom:0.5rem;">
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num" id="totalCount">—</div>
+          <div class="lbl">Total inscritos</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="hojeCount">—</div>
+          <div class="lbl">Hoje</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="compCount">—</div>
+          <div class="lbl">Com comprovante</div>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍  Buscar por nome ou CPF…" oninput="renderTabela()">
+        <button class="btn-export" onclick="exportarCSV()">⬇ Exportar CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>CPF</th>
+              <th>Nascimento</th>
+              <th>Celular</th>
+              <th>Data inscrição</th>
+              <th>Comprovante</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaBody"></tbody>
+        </table>
+        <div class="no-records" id="noRecords" style="display:none;">
+          <span>📭</span>
+          Nenhuma inscrição encontrada.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL COMPROVANTE -->
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Comprovante</h3>
+      <button class="modal-close" onclick="fecharModalBtn()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  Os dados são armazenados no Google Sheets.<br>
+  O comprovante de pagamento fica salvo no Google Drive vinculado à planilha.
+</footer>
+
+<script>
+  // ════════════════════════════════════════════════════════
+  //  ⚙️  CONFIGURAÇÃO — substitua pela URL do Apps Script
+  //  Siga as instruções do arquivo LEIA-ME_CONFIGURACAO.txt
+  // ════════════════════════════════════════════════════════
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvOOJgsxGneuYlspELVSjgXYdJc8Jk7CLmoPG-_366ODgfk8AQP-US3v2SuT6gWJvcPg/exec';
+
+  // Senha do administrador — altere aqui
+  const ADMIN_SENHA = 'admin@2025';
+  const ADMIN_KEY   = 'evento_admin_auth';
+
+
+
+  // ── CPF MASK ──
+  document.getElementById('cpf').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g,'').slice(0,11);
+    if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4');
+    else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3');
+    else if (v.length > 3) v = v.replace(/(\d{3})(\d{0,3})/,'$1.$2');
+    e.target.value = v;
+  });
+
+  // ── CELULAR MASK ──
+  document.getElementById('celular').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g,'').slice(0,11);
+    if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+    else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+    else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+    else if (v.length > 0) v = v.replace(/(\d{0,2})/,'($1');
+    e.target.value = v;
+  });
+
+  // ── UPLOAD ZONE ──
+  const uploadZone  = document.getElementById('uploadZone');
+  const fileInput   = document.getElementById('comprovante');
+  const fileNameEl  = document.getElementById('fileName');
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files[0]) {
+      fileNameEl.textContent = '📄 ' + fileInput.files[0].name;
+      uploadZone.classList.add('has-file');
+    }
+  });
+
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+  uploadZone.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file && /\.(pdf|jpg|jpeg)$/i.test(file.name)) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      fileNameEl.textContent = '📄 ' + file.name;
+      uploadZone.classList.add('has-file');
+    }
+  });
+
+  // ── VALIDAÇÃO CPF ──
+  function validarCPF(cpf) {
+    cpf = cpf.replace(/\D/g,'');
+    if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+    let soma = 0, resto;
+    for (let i=1;i<=9;i++) soma += parseInt(cpf[i-1])*(11-i);
+    resto = (soma*10)%11; if (resto===10||resto===11) resto=0;
+    if (resto !== parseInt(cpf[9])) return false;
+    soma = 0;
+    for (let i=1;i<=10;i++) soma += parseInt(cpf[i-1])*(12-i);
+    resto = (soma*10)%11; if (resto===10||resto===11) resto=0;
+    return resto === parseInt(cpf[10]);
+  }
+
+  function showErr(id, show) { document.getElementById(id).classList.toggle('visible', show); }
+  function setInputError(id, show) { document.getElementById(id).classList.toggle('error', show); }
+
+  // ── INSCREVER ──
+  async function inscrever() {
+    const nome = document.getElementById('nome').value.trim();
+    const cpf  = document.getElementById('cpf').value.trim();
+    const nasc = document.getElementById('nascimento').value;
+    const cel  = document.getElementById('celular').value.trim();
+    const file = fileInput.files[0];
+    let valid  = true;
+
+    if (nome.length < 3) { showErr('err-nome',true); setInputError('nome',true); valid=false; }
+    else { showErr('err-nome',false); setInputError('nome',false); }
+
+    const cpfLimpo = cpf.replace(/\D/g,'');
+    if (!validarCPF(cpfLimpo)) {
+      document.getElementById('err-cpf').textContent = 'CPF inválido.';
+      showErr('err-cpf',true); setInputError('cpf',true); valid=false;
+    } else { showErr('err-cpf',false); setInputError('cpf',false); }
+
+    if (!nasc) { showErr('err-nasc',true); setInputError('nascimento',true); valid=false; }
+    else { showErr('err-nasc',false); setInputError('nascimento',false); }
+
+    const celLimpo = cel.replace(/\D/g,'');
+    if (celLimpo.length < 10) { showErr('err-cel',true); setInputError('celular',true); valid=false; }
+    else { showErr('err-cel',false); setInputError('celular',false); }
+
+    if (!file) { showErr('err-comp',true); valid=false; }
+    else { showErr('err-comp',false); }
+
+    if (!valid) return;
+
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    try {
+      const comp64 = await fileToBase64(file);
+
+      const payload = {
+        acao:          'inscrever',
+        nome:          nome,
+        cpf:           cpfLimpo,
+        nascimento:    nasc,
+        celular:       celLimpo,
+        dataInscricao: new Date().toISOString(),
+        comprovante:   comp64,
+        compNome:      file.name,
+        compTipo:      file.type
+      };
+
+      const resp = await fetch(APPS_SCRIPT_URL, {
+        method:  'POST',
+        body:    JSON.stringify(payload)
+      });
+
+      const json = await resp.json();
+
+      if (json.result === 'success') {
+        document.getElementById('nome').value = '';
+        document.getElementById('cpf').value  = '';
+        document.getElementById('nascimento').value = '';
+        document.getElementById('celular').value = '';
+        fileInput.value = '';
+        uploadZone.classList.remove('has-file');
+        fileNameEl.textContent = '';
+        mostrarAlerta('success');
+      } else if (json.result === 'duplicate') {
+        document.getElementById('err-cpf').textContent = 'Este CPF já está inscrito.';
+        showErr('err-cpf',true); setInputError('cpf',true);
+      } else {
+        throw new Error(json.error || 'Erro desconhecido');
+      }
+    } catch(e) {
+      console.error(e);
+      document.getElementById('alertErrorMsg').textContent =
+        'Erro ao enviar. Verifique sua conexão ou tente novamente.';
+      mostrarAlerta('error');
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Confirmar inscrição →';
+  }
+
+  function fileToBase64(file) {
+    return new Promise((res,rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  let alertTimer;
+  function mostrarAlerta(tipo) {
+    clearTimeout(alertTimer);
+    document.getElementById('alertSuccess').style.display = tipo==='success' ? 'flex' : 'none';
+    document.getElementById('alertError').style.display   = tipo==='error'   ? 'flex' : 'none';
+    alertTimer = setTimeout(() => {
+      document.getElementById('alertSuccess').style.display = 'none';
+      document.getElementById('alertError').style.display   = 'none';
+    }, 6000);
+  }
+
+  // ── ADMIN LOGIN ──
+  function entrarAdmin() {
+    const digitada = document.getElementById('adminSenha').value;
+    if (digitada === ADMIN_SENHA) {
+      sessionStorage.setItem(ADMIN_KEY,'1');
+      document.getElementById('adminLoginCard').style.display = 'none';
+      document.getElementById('adminPainel').style.display    = 'block';
+      document.getElementById('err-senha').classList.remove('visible');
+      carregarInscritos();
+    } else {
+      document.getElementById('err-senha').classList.add('visible');
+      document.getElementById('adminSenha').value = '';
+    }
+  }
+
+  function sairAdmin() {
+    sessionStorage.removeItem(ADMIN_KEY);
+    document.getElementById('adminPainel').style.display    = 'none';
+    document.getElementById('adminLoginCard').style.display = 'block';
+    document.getElementById('adminSenha').value = '';
+    inscritos = [];
+  }
+
+  // ── CARREGAR INSCRITOS DO SHEETS ──
+  let inscritos = [];
+
+  async function carregarInscritos() {
+    document.getElementById('ultimaAtualizacao').textContent = 'Carregando…';
+    try {
+      const url  = APPS_SCRIPT_URL + '?acao=listar';
+      const resp = await fetch(url);
+      const json = await resp.json();
+      if (json.result === 'success') {
+        inscritos = json.data || [];
+        renderTabela();
+        atualizarStats();
+        const agora = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+        document.getElementById('ultimaAtualizacao').textContent = 'Atualizado às ' + agora;
+      } else {
+        throw new Error(json.error);
+      }
+    } catch(e) {
+      console.error(e);
+      document.getElementById('ultimaAtualizacao').textContent = 'Erro ao carregar dados.';
+    }
+  }
+
+  // ── TABELA ──
+  function formatCPF(cpf) {
+    return String(cpf).replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');
+  }
+
+  function formatCel(c) {
+    c = String(c).replace(/\D/g,'');
+    if (c.length === 11) return c.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3');
+    if (c.length === 10) return c.replace(/(\d{2})(\d{4})(\d{4})/,'($1) $2-$3');
+    return c;
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso.includes('T') ? iso : iso + 'T00:00:00');
+    return d.toLocaleDateString('pt-BR');
+  }
+
+  function renderTabela() {
+    const q = (document.getElementById('searchInput').value || '').toLowerCase();
+    const filtrados = inscritos.filter(i =>
+      (i.nome||'').toLowerCase().includes(q) ||
+      formatCPF(i.cpf).includes(q) ||
+      String(i.cpf).includes(q)
+    );
+
+    const tbody = document.getElementById('tabelaBody');
+    tbody.innerHTML = '';
+    document.getElementById('noRecords').style.display = filtrados.length===0 ? 'block' : 'none';
+
+    filtrados.forEach((ins, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><span class="badge-num">${filtrados.length - idx}</span></td>
+        <td>${esc(ins.nome||'')}</td>
+        <td>${formatCPF(ins.cpf)}</td>
+        <td>${formatDate(ins.nascimento)}</td>
+        <td>${ins.celular ? formatCel(ins.celular) : '—'}</td>
+        <td>${formatDate(ins.dataInscricao)}</td>
+        <td>
+          ${ins.compLink
+            ? `<a class="comprovante-link" href="${ins.compLink}" target="_blank" style="color:var(--verde);font-size:.8rem;font-weight:500;text-decoration:none;">📄 Ver</a>`
+            : '<span style="color:var(--cinza);font-size:.8rem;">—</span>'}
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function atualizarStats() {
+    const hoje = new Date().toDateString();
+    document.getElementById('totalCount').textContent = inscritos.length;
+    document.getElementById('hojeCount').textContent  = inscritos.filter(i => {
+      try { return new Date(i.dataInscricao).toDateString() === hoje; } catch{ return false; }
+    }).length;
+    document.getElementById('compCount').textContent  = inscritos.filter(i => i.compLink).length;
+  }
+
+  // ── EXPORTAR CSV ──
+  function exportarCSV() {
+    if (!inscritos.length) return alert('Nenhum inscrito para exportar.');
+    const header = ['Nº','Nome','CPF','Nascimento','Celular','Data Inscrição','Comprovante'];
+    const rows = inscritos.map((ins,idx) => [
+      idx+1,
+      `"${(ins.nome||'').replace(/"/g,'""')}"`,
+      formatCPF(ins.cpf),
+      formatDate(ins.nascimento),
+      ins.celular ? formatCel(ins.celular) : '',
+      ins.dataInscricao ? new Date(ins.dataInscricao).toLocaleString('pt-BR') : '',
+      ins.compLink || ''
+    ]);
+    const csv  = [header,...rows].map(r=>r.join(',')).join('\n');
+    const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+    const a    = document.createElement('a');
+    a.href     = URL.createObjectURL(blob);
+    a.download = 'inscritos_evento.csv';
+    a.click();
+  }
+
+  // ── MODAL ──
+  function fecharModal(e) { if (e.target===document.getElementById('modalOverlay')) fecharModalBtn(); }
+  function fecharModalBtn() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('modalBody').innerHTML = '';
+  }
+
+  // ── INIT ──
+  if (sessionStorage.getItem(ADMIN_KEY) === '1') {
+    document.getElementById('adminLoginCard').style.display = 'none';
+    document.getElementById('adminPainel').style.display    = 'block';
+    carregarInscritos();
+  }
+
+  // Auto-refresh a cada 30s quando admin logado
+  setInterval(() => {
+    if (sessionStorage.getItem(ADMIN_KEY)==='1') carregarInscritos();
+  }, 30000);
+</script>
+</body>
+</html>
